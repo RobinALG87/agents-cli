@@ -168,6 +168,55 @@ This starts the ADK web playground at `http://localhost:8080` with hot reload.
 
 For a full walkthrough, see the [Manual Workflow Tutorial](hands-on-tutorial.md).
 
+## Local-First Workspace Setup
+
+If you are new to ADK or working on a machine with limited resources, start with a minimal local workspace:
+
+1. Create a dedicated folder for the experiment:
+
+   ```bash
+   mkdir -p ~/agents-workspace && cd ~/agents-workspace
+   ```
+
+2. Scaffold a prototype project (no Terraform, no CI/CD):
+
+   ```bash
+   agents-cli create my-agent --prototype --yes
+   ```
+
+3. Install dependencies and run the project in the smallest local loop:
+
+   ```bash
+   cd my-agent
+   agents-cli install
+   agents-cli run "What is this project for?"
+   ```
+
+If the local loop is stable, switch to a browser workflow only when useful:
+
+```bash
+agents-cli playground --no-reload_agents
+```
+
+!!! tip
+    Add `--start-server` when you want to keep the local server warm across commands, and `--stop-server` to stop it:
+
+    ```bash
+    agents-cli run "Summarize the project goal" --start-server
+    agents-cli run "Add a weather check tool"
+    agents-cli run --stop-server
+    ```
+
+For faster remote-only checks, use:
+
+```bash
+agents-cli run "Hello" --url <deployed-agent-url> --mode adk
+```
+
+This keeps local Python processes off your loop while you validate a deployed target.
+
+If you need to stay within low-resource limits, avoid opening the local UI until the last step and keep to one shell session.
+
 ---
 
 ## Demo
