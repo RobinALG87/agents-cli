@@ -87,8 +87,27 @@ Open [http://localhost:8080](http://localhost:8080) in your browser. You'll see 
 The agent calls the `get_weather` tool and responds with something like: *"It's 60 degrees and foggy in San Francisco."*
 
 !!! tip
-    The playground has hot reload — save changes to `app/agent.py` and they take effect immediately.
+The playground has hot reload — save changes to `app/agent.py` and they take effect immediately.
 
+### Low-Resource Alternative
+
+On a constrained machine, use the lighter command flow:
+
+```bash
+agents-cli run "What's the weather in San Francisco?"
+agents-cli run "How's the weather now in Tokyo?" --start-server
+agents-cli run --stop-server
+```
+
+`--start-server` keeps the local server warm for follow-up prompts so you can skip repeated startup.
+
+You can also validate the serverless run path without a local process:
+
+```bash
+agents-cli run "Check weather in SF" --url "$YOUR_AGENT_URL" --mode adk
+```
+
+Use `--mode a2a` for A2A endpoints.
 ---
 
 ## 4. Test from the Terminal
