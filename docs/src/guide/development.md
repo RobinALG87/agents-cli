@@ -58,12 +58,49 @@ Edit your agent logic in `app/agent.py` and test with:
 - `agents-cli playground` — launches the ADK web playground at `localhost:8080` with hot reload
 - `agents-cli run "your prompt"` — quick smoke test from the terminal
 
+#### Safe Local Execution Patterns
+
+On lower-resource machines, prefer tighter loops before opening the browser:
+
+- `agents-cli run "..."` — starts and stops a local ADK server automatically
+- `agents-cli run "..." --start-server` — keep the server alive for follow-up prompts
+- `agents-cli run "..." --stop-server` — stop the persistent server
+
+If you only need API-level validation against a deployed agent, use remote mode to avoid local runtime overhead:
+
+```bash
+agents-cli run "Give me a one-line summary" --url http://127.0.0.1:8080 --mode adk
+```
+
+For the minimum local footprint in early iteration:
+
+1. `--prototype` during create (no deployment resources)
+2. `playground --no-reload_agents` only when needed
+3. `run --start-server` only for tightly coupled prompt runs
+
 ### Code Quality
 
 ```bash
 agents-cli lint                                # Ruff checks and formatting
 uv run pytest tests/unit tests/integration     # Run unit and integration tests
 ```
+
+### Dependency and Environment Guardrails
+
+Before running local commands, validate a clean workspace:
+
+```bash
+cd my-agent
+agents-cli install
+cp .env.example .env   # if present in your template
+```
+
+Then add one of:
+
+- local-only model path (Gemini API key in `.env`)
+- GCP auth-backed path (`gcloud` + `GOOGLE_CLOUD_PROJECT`) for Vertex tools
+
+Keep these settings in versioned template files and avoid committing secrets.
 
 ### Package Management
 
