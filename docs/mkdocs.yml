@@ -95,6 +95,7 @@ nav:
       - The Lifecycle: guide/lifecycle.md
       - "Tutorial: Build Your First Agent": guide/quickstart-tutorial.md
       - "Tutorial: Manual Workflow": guide/hands-on-tutorial.md
+      - Local-First Workflow: guide/local-first-workflows.md
       - Use Cases: guide/use-cases.md
       - Authentication: guide/authentication.md
     - Development:
