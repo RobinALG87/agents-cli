@@ -60,6 +60,14 @@ Test the agent with a local web server:
 agents-cli playground
 ```
 
+For a lighter first pass, use command-only smoke tests and reuse a local server only when needed:
+
+```bash
+agents-cli run "What is this agent for?"
+agents-cli run "Try a follow-up check" --start-server
+agents-cli run --stop-server
+```
+
 You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
 
 ## Commands
@@ -102,6 +110,12 @@ You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`
 ## Development
 
 Edit your agent logic in `{{cookiecutter.agent_directory}}/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
+
+For constrained systems, disable live reload until behavior is stable:
+
+```bash
+agents-cli playground --no-reload_agents
+```
 
 ## Deployment
 
