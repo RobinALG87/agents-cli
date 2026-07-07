@@ -6,6 +6,34 @@ When you run `agents-cli create my-agent --prototype --yes`, you get a ready-to-
 
 ---
 
+## Workspace and Resource Profile
+
+Before running local tests, keep the workspace simple:
+
+- Use the prototype layout while iterating (`--prototype`).
+- Keep one active terminal session during initial iteration.
+- Prefer `agents-cli run` for command-only checks, and open `playground` only after command flow is stable.
+
+```bash
+cd my-agent
+agents-cli install
+agents-cli run "What can this agent do?"
+```
+
+If you want a warm local server for multiple prompts:
+
+```bash
+agents-cli run "What can this agent do?" --start-server
+agents-cli run "Try a different weather city"
+agents-cli run --stop-server
+```
+
+Switch to deployment resources only after this phase:
+
+```bash
+agents-cli scaffold enhance --deployment-target cloud_run
+```
+
 ## Directory Layout
 
 ```
